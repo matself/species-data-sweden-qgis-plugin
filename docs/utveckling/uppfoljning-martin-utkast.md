@@ -1,6 +1,6 @@
 # Utkast: uppföljningsmejl till Martin Käck (SLU Artdatabanken)
 
-Om namnbytet som lovades 2026-11-15 men som inte blev av. Inte skickat ännu.
+Om namnbytet som lovades 2026-11-15 men som inte blev av. Skickat 2026-11-24; Martin svarade 2026-11-26 och namnet byts nu (se TODO.md, punkt 3).
 
 ---
 

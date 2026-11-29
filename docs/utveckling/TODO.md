@@ -1,10 +1,10 @@
 # Att göra inför nästa version
 
-Skrivet 2026-11-09, efter att `export-import` mergats till `main`. Version 1.1.0 (2026-11-24) är den senast släppta: punkterna 1, rutan i punkt 2, och punkt 3 nedan är med i den. Polygonen i punkt 2 återstår till en kommande version.
+Skrivet 2026-11-09, efter att `export-import` mergats till `main`. Version 1.1.0 är förberedd men inte släppt på plugins.qgis.org (senast släppta där är 1.0.1): punkterna 1, rutan i punkt 2, och punkt 3 nedan är med i den. Polygonen i punkt 2 återstår till en kommande version.
 
 Reglerna i [CLAUDE.md](../../CLAUDE.md) gäller för varje punkt: källogg, metodbeskrivningarna hålls i takt med koden, och posten i `CHANGELOG.md` och i `species_data/metadata.txt` skrivs i samma incheckning som versionshöjningen.
 
-## 1. Markera alla / avmarkera alla i artlistan på fliken Lokaler — klart, släppt i 1.1.0
+## 1. Markera alla / avmarkera alla i artlistan på fliken Lokaler — klart, med i 1.1.0
 
 Två knappar, **Check all** och **Uncheck all** (`species_data/locality_tab.py`: `_check_all`), vid artlistan. De blockerar signalerna, ändrar alla kryssrutor och anropar `_refresh` en gång, inte en gång per art. Är ingen art ikryssad visar `_refresh` redan "Tick at least one species in the list." och Starta-knappen är avstängd, som tidigare. Test i `tests/test_plugin_load.py` (körs i CI mot QGIS). Texterna är i `species_data/i18n/species_data_sv.ts`/`.qm`, handledningen och `CHANGELOG.md` är uppdaterade.
 
@@ -14,7 +14,7 @@ Två knappar, **Check all** och **Uncheck all** (`species_data/locality_tab.py`:
 
 **Önskemål.** Användaren ritar en polygon på kartan, eller drar upp en ruta, och sökningen görs inom det området.
 
-### Rutan — klart, släppt i 1.1.0
+### Rutan — klart, med i 1.1.0
 
 Mats valde att börja med bara rutan; polygonen återstår (se nedan). Byggt:
 - Ny radioknapp **Drawn rectangle** på fliken Geografi, med knapparna **Draw rectangle** och **Clear** och en etikett som visar ytan i hektar (`species_data/dockwidget.py`: `_geography_tab`, `_start_draw_rectangle`, `_set_drawn_rectangle`, `_clear_drawn_rectangle`).
@@ -49,7 +49,18 @@ Mats valde att börja med bara rutan; polygonen återstår (se nedan). Byggt:
 
 ## 3. Svar från SLU Artdatabanken om namn, logotyp och beskrivning (inkommet 2026-11-11)
 
-**Status.** Mats beslutade 2026-11-24 att **inte** byta pluginets namn ändå, efter att ha provat namnbytet samma dag (se nedan). Namnet är **"Species Data (SLU Artdatabanken)"**, precis som innan. GitHub-repot heter fortfarande `species-data-sweden-qgis-plugin` (det kvarstår, se nedan) och beskrivningstexterna SLU bad om är fortfarande ändrade. Svaret kom från Martin på SLU Artdatabanken efter att han provat pluginet och stämt av med chef och förvaltningsansvarig.
+**Status 2026-11-29: namnet byts.** SLU svarade 2026-11-26 att de fortfarande ser ett problem med att SLU Artdatabanken ingår i namnet och bad Mats begära namnbyte hos QGIS administratörer. Nytt namn: **Species Data (Sverige)**, på svenska **Artdata (Sverige)**. Koden för 1.1.0 är ändrad. GitHub-repot och paketnamnet byts inte.
+
+Kvar före släpp:
+1. Skicka begäran i `docs/utveckling/namnbyte-qgis-utkast.md` till QGIS administratörer.
+2. Vänta på att titeln är bytt.
+3. Sätt släppdagen i `CHANGELOG.md`, bygg zip och ladda upp 1.1.0.
+4. Flytta taggen `v1.1.0` (den pekar på en commit med det gamla namnet) och ändra repots beskrivning på GitHub.
+5. Meddela Martin. `X-Requesting-System` säger nu det nya namnet.
+
+Avsnitten nedan är historik.
+
+**Tidigare status.** Mats beslutade 2026-11-24 att **inte** byta pluginets namn ändå, efter att ha provat namnbytet samma dag (se nedan). Namnet är **"Species Data (SLU Artdatabanken)"**, precis som innan. GitHub-repot heter fortfarande `species-data-sweden-qgis-plugin` (det kvarstår, se nedan) och beskrivningstexterna SLU bad om är fortfarande ändrade. Svaret kom från Martin på SLU Artdatabanken efter att han provat pluginet och stämt av med chef och förvaltningsansvarig.
 
 **Vad SLU sa**
 - *Bra som det är:* README och handledningen säger tydligt att pluginet är fristående och varken utvecklas, ägs eller stöds av SLU eller SLU Artdatabanken, och anger varifrån data hämtas.

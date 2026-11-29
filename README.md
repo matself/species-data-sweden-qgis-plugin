@@ -1,6 +1,6 @@
 <img src="species_data/icon.svg" alt="Plugin icon" width="72" height="72" align="right">
 
-# Species Data (SLU Artdatabanken)
+# Species Data (Sverige)
 
 > **Independent plugin — not developed, owned or endorsed by SLU or SLU Artdatabanken.** It is a community project that happens to use their open data, nothing more. It is not an official SLU Artdatabanken add-on. Data is retrieved from SLU Artdatabanken's Species Observation System under their API terms; see their [API terms](https://www.slu.se/artdatabanken/rapportering-och-fynd/oppna-data-och-apier/api-villkor/).
 
