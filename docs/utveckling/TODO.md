@@ -22,7 +22,7 @@ Mats valde att börja med bara rutan; polygonen återstår (se nedan). Byggt:
 - Arean räknas med `QgsDistanceArea` (geodetisk, oberoende av kartans projektion), inte bara planar SWEREF 99 TM-area som först föreslaget — mer korrekt och redan den metod QGIS egna mätverktyg använder.
 - Taket **100 hektar** (`query.MAX_DRAWN_AREA_HA`, beslutat av Mats 2026-11-24) kontrolleras i `_search_hint`/`_can_search`: en för stor ruta stänger av Räkna/Hämta-knapparna och visar varför.
 - Rutan görs om till `bbox_wgs84` precis som *Aktuellt kartutsnitt* (`_rectangle_bbox`, delad kod med `_canvas_bbox`) — samma `BoundingBoxWgs84`, samma `_bbox`-filter i `query.py`, ingen URL-längdsrisk eftersom en ruta bara har fyra hörn.
-- Test i `tests/test_plugin_load.py` (`test_drawn_rectangle_area_is_capped_and_feeds_the_query`), körs i CI mot QGIS. Kan inte köras lokalt (ingen QGIS-installation i den här miljön) eller testas med en riktig musdragning — **Mats bör pröva rita/rensa/Esc i riktig QGIS innan nästa version.**
+- Test i `tests/test_plugin_load.py` (`test_drawn_rectangle_area_is_capped_and_feeds_the_query`), körs i CI mot QGIS. Kan inte köras lokalt (ingen QGIS-installation i den här miljön) eller testas med en riktig musdragning — Mats har sedan testat allt i QGIS (bekräftat 2026-11-29).
 - Handledningen (avsnittet om Geografi) och `CHANGELOG.md` uppdaterade. Texterna är i `species_data/i18n/species_data_sv.ts`/`.qm`.
 
 ### Polygonen — återstår
