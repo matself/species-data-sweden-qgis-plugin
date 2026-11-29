@@ -1,5 +1,9 @@
 # CLAUDE.md
 
+## Synk med GitHub
+
+Arbetet görs på flera maskiner, så GitHub och det lokala repot ska alltid vara i synk. Börja med `git fetch` och uppdatera grenen innan du ändrar något. Det som checkas in pushas i samma omgång, och du säger att det är pushat. Taggar, releaser och uppladdningar görs bara på uppmaning. Det som ska följa med till en annan maskin ska ligga i repot, till exempel i `docs/utveckling/TODO.md`.
+
 ## Källhänvisning och proveniens
 
 Under arbetet ska du föra en löpande logg i `docs/SOURCES.md`.
