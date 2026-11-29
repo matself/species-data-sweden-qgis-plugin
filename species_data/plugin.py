@@ -46,6 +46,7 @@ class SpeciesDataPlugin:
         self.action.deleteLater()
         self.action = None
         if self.dock is not None:
+            self.dock.remove_map_items()
             self.iface.removeDockWidget(self.dock)
             self.dock.deleteLater()
             self.dock = None

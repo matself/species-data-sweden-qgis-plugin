@@ -48,7 +48,7 @@ from qgis.PyQt.QtWidgets import (
 )
 
 from . import clustering, provenance, settings, source_check, taxa
-from .settings_widgets import StoredSettingsRow, remember, remembered
+from .settings_widgets import StoredSettingsRow, message_label, remember, remembered
 from .wfs import CRS
 
 CATEGORY_COLORS = {
@@ -215,8 +215,7 @@ class LocalityTab(QWidget):
         self.stored = StoredSettingsRow(settings.LOCALITIES_KEY, clustering.Params, self.apply)
         layout.addWidget(self.stored)
 
-        self.status = QLabel("")
-        self.status.setWordWrap(True)
+        self.status = message_label()
         self.progress = QProgressBar()
         self.progress.setVisible(False)
         self.run_button = QPushButton(tr("Group into localities"))

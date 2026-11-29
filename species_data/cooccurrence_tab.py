@@ -45,7 +45,14 @@ from qgis.PyQt.QtWidgets import (
 )
 
 from . import cooccurrence, provenance, settings
-from .settings_widgets import StoredSettingsRow, remember, remember_value, remembered, remembered_value
+from .settings_widgets import (
+    StoredSettingsRow,
+    message_label,
+    remember,
+    remember_value,
+    remembered,
+    remembered_value,
+)
 from .wfs import CRS
 
 # What a locality layer from the Localities tab must have.
@@ -152,8 +159,7 @@ class CooccurrenceTab(QWidget):
         self.stored = StoredSettingsRow(settings.PLACES_KEY, cooccurrence.Params, self.apply)
         layout.addWidget(self.stored)
 
-        self.status = QLabel("")
-        self.status.setWordWrap(True)
+        self.status = message_label()
         self.run_button = QPushButton(tr("Find places with several species"))
         self.run_button.clicked.connect(self._run)
         layout.addWidget(self.status)

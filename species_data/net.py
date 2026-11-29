@@ -9,7 +9,7 @@ from qgis.PyQt.QtNetwork import QNetworkRequest
 from . import provenance
 from .counting import CancelledError, Probe
 from .query import BOTH, Query
-from .wfs import WFS_URL, request_params
+from .wfs import WFS_URL, request_params, without_urls
 
 # The value of ``taxonCategory`` for genus level taxa, spelled as the service does.
 GENUS_CATEGORY = "Släkte"
@@ -48,7 +48,7 @@ def feature_probe(query: Query, is_cancelled=lambda: False, feedback: QgsFeedbac
         if error != QgsBlockingNetworkRequest.ErrorCode.NoError:
             if is_cancelled():
                 raise CancelledError()
-            raise NetworkError(blocking.errorMessage())
+            raise NetworkError(without_urls(blocking.errorMessage()))
         try:
             payload = json.loads(bytes(blocking.reply().content()).decode("utf-8"))
         except ValueError as exc:
@@ -92,7 +92,7 @@ def _scientific_for_swedish_name(name, organism_group, category, is_cancelled, f
     if error != QgsBlockingNetworkRequest.ErrorCode.NoError:
         if is_cancelled():
             raise CancelledError()
-        raise NetworkError(blocking.errorMessage())
+        raise NetworkError(without_urls(blocking.errorMessage()))
     try:
         features = json.loads(bytes(blocking.reply().content()).decode("utf-8")).get("features", [])
     except ValueError as exc:
