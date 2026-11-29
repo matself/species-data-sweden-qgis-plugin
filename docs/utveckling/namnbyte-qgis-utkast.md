@@ -1,6 +1,6 @@
 # Utkast: begäran om namnbyte till QGIS Plugin Administration
 
-Inte skickat ännu. Skicka från författaradressen i `metadata.txt`, det kräver FAQ-sidan (https://plugins.qgis.org/docs/faq, kontrollerad 2026-11-29).
+Skickat av Mats (meddelat 2026-11-29), med viss omarbetning: texten nedan är utkastet, inte den skickade versionen. Inget svar än. Kravet var att skicka från författaradressen i `metadata.txt`, det kräver FAQ-sidan (https://plugins.qgis.org/docs/faq, kontrollerad 2026-11-29).
 
 **Till:** tim@kartoza.com, lova@kartoza.com
 
