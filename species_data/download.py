@@ -13,7 +13,7 @@ from .net import (
     species_for_swedish_name,
 )
 from .query import BOTH, Query
-from .wfs import WFS_URL, request_params
+from .wfs import WFS_URL, request_params, without_urls
 
 
 class SnapshotTask(QgsTask):
@@ -66,7 +66,7 @@ class SnapshotTask(QgsTask):
         if error != QgsBlockingNetworkRequest.ErrorCode.NoError:
             if self.isCanceled():
                 raise counting.CancelledError()
-            raise NetworkError(blocking.errorMessage())
+            raise NetworkError(without_urls(blocking.errorMessage()))
         try:
             return snapshot.parse_page(
                 bytes(blocking.reply().content()).decode("utf-8"), tuple(n for n, _ in self.fields)

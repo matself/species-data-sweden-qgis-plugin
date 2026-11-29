@@ -6,7 +6,7 @@ result can be repeated exactly. The JSON is in the layer metadata (see ``setting
 """
 from qgis.core import QgsProject, QgsVectorLayer
 from qgis.PyQt.QtCore import QCoreApplication, QSettings
-from qgis.PyQt.QtWidgets import QComboBox, QHBoxLayout, QLabel, QPushButton, QWidget
+from qgis.PyQt.QtWidgets import QComboBox, QHBoxLayout, QLabel, QPushButton, QSizePolicy, QWidget
 
 from . import settings
 
@@ -42,6 +42,20 @@ def stored_in(layer, key: str, cls):
         if params is not None:
             return params
     return None
+
+
+def message_label() -> QLabel:
+    """A wrapping label for messages that never makes its panel wider.
+
+    A word that cannot be wrapped (a path, a URL) would otherwise set the minimum width of
+    the dock, and Qt then widens the main window past the edge of the screen.
+    """
+    label = QLabel("")
+    label.setWordWrap(True)
+    policy = label.sizePolicy()  # changed in place, to keep height-for-width
+    policy.setHorizontalPolicy(QSizePolicy.Policy.Ignored)
+    label.setSizePolicy(policy)
+    return label
 
 
 class StoredSettingsRow(QWidget):

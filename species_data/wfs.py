@@ -1,4 +1,7 @@
 """Pure helpers for the open SOS WFS service (no QGIS imports)."""
+import re
+from urllib.parse import urlsplit
+
 from .query import WFS_PAGING_LIMIT, Query
 
 WFS_URL = "https://sosgeo.artdata.slu.se/geoserver/SOS/ows"
@@ -37,4 +40,13 @@ def request_params(
     return params
 
 
-__all__ = ["WFS_PAGING_LIMIT", "request_params"]
+def without_urls(message: str) -> str:
+    """``message`` with every URL cut down to its host name.
+
+    Qt's network errors quote the whole request URL, here well over a thousand characters
+    without a space. A label cannot wrap that, and it is no help to the user.
+    """
+    return re.sub(r"https?://\S+", lambda match: urlsplit(match.group()).netloc, message)
+
+
+__all__ = ["WFS_PAGING_LIMIT", "request_params", "without_urls"]

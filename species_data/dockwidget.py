@@ -9,6 +9,7 @@ and share one scrolling window above the fixed count and create buttons. The
 from datetime import date, datetime
 
 from qgis.core import (
+    Qgis,
     QgsApplication,
     QgsCoordinateReferenceSystem,
     QgsCoordinateTransform,
@@ -17,8 +18,9 @@ from qgis.core import (
     QgsProject,
     QgsRectangle,
 )
-from qgis.gui import QgsCollapsibleGroupBox, QgsMapToolExtent
+from qgis.gui import QgsCollapsibleGroupBox, QgsMapToolExtent, QgsRubberBand
 from qgis.PyQt.QtCore import QCoreApplication, QDate, Qt, pyqtSignal
+from qgis.PyQt.QtGui import QColor
 from qgis.PyQt.QtWidgets import (
     QCheckBox,
     QComboBox,
@@ -60,6 +62,7 @@ from .query import (
     Query,
     assess_count,
 )
+from .settings_widgets import message_label
 
 COUNTIES = (
     "Blekinge", "Dalarna", "Gotland", "Gävleborg", "Halland", "Jämtland", "Jönköping",
@@ -142,6 +145,7 @@ class SpeciesDataDockWidget(QDockWidget):
         self._aliases = {}  # Swedish genus name typed by the user -> scientific genus
         self._drawn_rectangle = None  # QgsRectangle in the canvas CRS, or None
         self._drawn_area_ha = 0.0
+        self._drawn_band = None  # the rectangle as shown on the map
         self._draw_tool = None  # kept alive while active, so Qt does not drop it
         self._count_task = None
         self._execute_pending = False  # the button was pressed, waiting for the count
@@ -170,8 +174,7 @@ class SpeciesDataDockWidget(QDockWidget):
 
         self.count_button = QPushButton(tr("Count observations"))
         self.count_button.clicked.connect(self._start_count)
-        self.count_label = QLabel("")
-        self.count_label.setWordWrap(True)
+        self.count_label = message_label()
         self.progress = QProgressBar()
         self.progress.setVisible(False)
         self.create_button = QPushButton(tr("Fetch and show observations"))
@@ -414,6 +417,7 @@ class SpeciesDataDockWidget(QDockWidget):
         self._drawn_area_ha = self._rectangle_area_ha(rectangle)
         self.clear_drawn_button.setEnabled(True)
         self.area_drawn.setChecked(True)
+        self._show_drawn_rectangle(rectangle)
         if self._drawn_area_ha > MAX_DRAWN_AREA_HA:
             self.drawn_area_label.setText(
                 tr("Too large: {ha:.0f} ha (max {limit} ha). Draw a smaller rectangle.").format(
@@ -424,7 +428,24 @@ class SpeciesDataDockWidget(QDockWidget):
             self.drawn_area_label.setText(tr("Area: {ha:.1f} ha").format(ha=self._drawn_area_ha))
         self._clear_count()
 
+    def _show_drawn_rectangle(self, rectangle: QgsRectangle):
+        """Keep the rectangle on the map: the draw tool's own outline goes with the tool."""
+        if self._drawn_band is None:
+            band = QgsRubberBand(self.iface.mapCanvas(), Qgis.GeometryType.Polygon)
+            band.setStrokeColor(QColor(215, 25, 28))
+            band.setFillColor(QColor(215, 25, 28, 30))
+            band.setWidth(2)
+            self._drawn_band = band
+        self._drawn_band.setToGeometry(QgsGeometry.fromRect(rectangle), None)
+
+    def remove_map_items(self):
+        """Take the drawn rectangle off the map: it belongs to the canvas, not to the panel."""
+        if self._drawn_band is not None:
+            self.iface.mapCanvas().scene().removeItem(self._drawn_band)
+            self._drawn_band = None
+
     def _clear_drawn_rectangle(self):
+        self.remove_map_items()
         self._drawn_rectangle = None
         self._drawn_area_ha = 0.0
         self.clear_drawn_button.setEnabled(False)
