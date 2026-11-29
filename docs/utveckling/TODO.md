@@ -52,10 +52,10 @@ Mats valde att börja med bara rutan; polygonen återstår (se nedan). Byggt:
 **Status 2026-11-29: namnet byts.** SLU svarade 2026-11-26 att de fortfarande ser ett problem med att SLU Artdatabanken ingår i namnet och bad Mats begära namnbyte hos QGIS administratörer. Nytt namn: **Species Data (Sverige)**, på svenska **Artdata (Sverige)**. Koden för 1.1.0 är ändrad. GitHub-repot och paketnamnet byts inte.
 
 Kvar före släpp:
-1. Skicka begäran i `docs/utveckling/namnbyte-qgis-utkast.md` till QGIS administratörer.
+1. Klart: begäran är skickad till QGIS administratörer (utkastet: `docs/utveckling/namnbyte-qgis-utkast.md`).
 2. Vänta på att titeln är bytt.
 3. Sätt släppdagen i `CHANGELOG.md`, bygg zip och ladda upp 1.1.0.
-4. Flytta taggen `v1.1.0` (den pekar på en commit med det gamla namnet) och ändra repots beskrivning på GitHub.
+4. Klart: taggen `v1.1.0` är flyttad till namnbytet och repots beskrivning på GitHub är ändrad. Flytta taggen igen om något ändras före uppladdningen.
 5. Meddela Martin. `X-Requesting-System` säger nu det nya namnet.
 
 Avsnitten nedan är historik.
