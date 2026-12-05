@@ -4,16 +4,6 @@ Skrivet 2026-11-09, efter att `export-import` mergats till `main`. Version 1.1.0
 
 Reglerna i [CLAUDE.md](../../CLAUDE.md) gäller för varje punkt: källogg, metodbeskrivningarna hålls i takt med koden, och posten i `CHANGELOG.md` och i `species_data/metadata.txt` skrivs i samma incheckning som versionshöjningen.
 
-## Pausat 2026-11-29: WFS-tjänsten nekar sökningar
-
-SLU:s WFS-tjänst svarar `403 Access denied` på pluginets sökningar, både med XML i `filter` och med flera villkor i `CQL_FILTER`. Mats har skrivit till Martin Käck (utkastet: `docs/utveckling/slu-403-utkast.md`) och chansar på att felet är tillfälligt, så att uppdateringen och namnbytet kan fortsätta senare. Versionen förblir 1.1.0.
-
-När arbetet tas upp igen:
-1. Kontrollera att en sökning går igenom, och vad Martin har svarat. Svaret kan kräva ändringar i hur pluginet söker.
-2. Flytta taggen `v1.1.0`, så att den får med rättningarna från 2026-11-29 (dockans bredd och den ritade rutan).
-3. Sätt släppdagen i `CHANGELOG.md` (där står nu 2026-11-29).
-4. Bygg zippen (`python scripts/build_zip.py`) och ladda upp 1.1.0.
-
 ## 1. Markera alla / avmarkera alla i artlistan på fliken Lokaler — klart, med i 1.1.0
 
 Två knappar, **Check all** och **Uncheck all** (`species_data/locality_tab.py`: `_check_all`), vid artlistan. De blockerar signalerna, ändrar alla kryssrutor och anropar `_refresh` en gång, inte en gång per art. Är ingen art ikryssad visar `_refresh` redan "Tick at least one species in the list." och Starta-knappen är avstängd, som tidigare. Test i `tests/test_plugin_load.py` (körs i CI mot QGIS). Texterna är i `species_data/i18n/species_data_sv.ts`/`.qm`, handledningen och `CHANGELOG.md` är uppdaterade.
@@ -63,8 +53,8 @@ Mats valde att börja med bara rutan; polygonen återstår (se nedan). Byggt:
 
 Kvar före släpp:
 1. Klart: begäran är skickad till QGIS administratörer (utkastet: `docs/utveckling/namnbyte-qgis-utkast.md`).
-2. Vänta på att titeln är bytt.
-3. Sätt släppdagen i `CHANGELOG.md`, bygg zip och ladda upp 1.1.0.
+2. Klart: namnbytet är genomfört, och SLU har tackat för det (2026-12-05).
+3. Klart: släppdagen är satt till 2026-12-05 i `CHANGELOG.md`. Kvar: bygg zip och ladda upp 1.1.0.
 4. Klart: taggen `v1.1.0` är flyttad till namnbytet och repots beskrivning på GitHub är ändrad. Flytta taggen igen om något ändras före uppladdningen.
 5. Klart: Martin har fått veta att namnbytet är begärt (brevet 2026-11-29). `X-Requesting-System` säger nu det nya namnet.
 

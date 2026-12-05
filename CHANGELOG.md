@@ -2,7 +2,7 @@
 
 All notable changes to Species Data (Sverige). The same entries, shortened, are in the `changelog` key of `species_data/metadata.txt`, which is what QGIS and plugins.qgis.org show. Keep the two in step.
 
-## 1.1.0 - 2026-11-29
+## 1.1.0 - 2026-12-05
 - The plugin is renamed **Species Data (Sverige)** (Swedish: **Artdata (Sverige)**), formerly Species Data (SLU Artdatabanken), at the request of SLU Artdatabanken: a name with the organisation in it can look like an official add-on in the plugin catalogue. SLU Artdatabanken is still named as the source of the data. The package name `species_data` is unchanged, so an installed plugin is upgraded as usual and keeps its settings. The `X-Requesting-System` header and the layer metadata now say `Species Data (Sverige)`.
 - The independence notice is the first thing said about the plugin, in the README, the user guide and the panel: not developed, owned or endorsed by SLU or SLU Artdatabanken, and not an official add-on.
 - The links in the plugin metadata point to the GitHub repository's current name, `species-data-sweden-qgis-plugin`; the old links are redirected.
